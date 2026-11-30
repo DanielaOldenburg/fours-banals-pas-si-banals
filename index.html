@@ -3,504 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
   <title>Fours banals</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  <link rel="icon" href="logos/UNIL-LOGOTYPE-BLUE-RGB.png" type="image/png">
 
-    body {
-      font-family: Georgia, serif;
-      color: #3B6E4A;
-      background: #ffffff;
-    }
-
-    /* TITRE */
-    .hero {
-      width: 100%;
-      padding: 80px 30px;
-      background-color: #DCC4A4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero h1 {
-      color: #000000;
-      font-size: 3em;
-      text-align: center;
-    }
-
-    /* SECTIONS TEXTE */
-    .section {
-      max-width: 1000px;
-      margin: 60px auto;
-      padding: 0 30px;
-    }
-
-    .section h2 {
-      font-size: 1.8em;
-      margin-bottom: 10px;
-      color: #000000;
-    }
-
-    .section h3 {
-      font-size: 1.2em;
-      font-weight: bold;
-      color: #3B6E4A;
-      margin-top: 24px;
-      margin-bottom: 8px;
-      font-style: italic;
-    }
-
-    .section p {
-      font-size: 1.1em;
-      line-height: 1.8;
-      color: #000000;
-    }
-
-    /* GRILLE 3 IMAGES */
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      max-width: 900px;
-      margin: 60px auto;
-      padding: 0 30px;
-    }
-
-   .gallery-2 {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  max-width: 620px;
-  margin: 60px auto;
-  padding: 0 30px;
-  justify-content: center;
-}
-
-.gallery-1 {
-  display: flex;
-  justify-content: center;
-  max-width: 900px;
-  margin: 60px auto;
-  padding: 0 30px;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-    .gallery img:hover {
-      opacity: 0.8;
-    }
-
-    /* FOND SOMBRE DU POP-UP */
-    .overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.7);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .overlay.active {
-      display: flex;
-    }
-
-    /* BOÎTE DU POP-UP */
-    .popup {
-      background: white;
-      border-radius: 8px;
-      padding: 30px;
-      max-width: 650px;
-      width: 90%;
-      position: relative;
-       max-height: 80vh;
-      overflow-y: auto;
-    }
-
-    .popup img {
-      width: 100%;
-      border-radius: 4px;
-      margin-bottom: 15px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .popup img:hover {
-      opacity: 0.8;
-    }
-
-    /* LIGHTBOX POUR LES IMAGES DU POP-UP */
-    .lightbox {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(255, 255, 255, 0.9);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.active {
-      display: flex;
-    }
-
-    .lightbox-img {
-      max-width: 90%;
-      max-height: 90vh;
-      border-radius: 8px;
-      box-shadow: 0 0 30px rgba(0,0,0,0.5);
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      font-size: 2.5em;
-      cursor: pointer;
-      color: white;
-    }
-
-    .lightbox-close:hover {
-      color: #ccc;
-    }
-
-    .popup p {
-      font-size: 1em;
-      line-height: 1.6;
-      color: #444;
-    }
-
-    /* BOUTON FERMER */
-    .close {
-      position: absolute;
-      top: 12px; right: 16px;
-      font-size: 1.5em;
-      cursor: pointer;
-      color: #888;
-    }
-
-    .close:hover { color: #222; }
-
-    .image-bloc {
-  width: calc(33.333% - 10px);
-  text-align: center;
-  flex: 0 1 auto;
-}
-
-.image-bloc img {
-  width: 100%;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: opacity 0.2s;
-  aspect-ratio: 3/2;
-  object-fit: cover;
-}
-
-.image-titre {
-  font-size: 1em;
-  font-weight: bold;
-  margin-bottom: 8px;
-  color: #333;
-}
-
-.carte-container {
-  position: relative;
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 0 30px;
-}
-
-.carte-img {
-  width: 100%;
-  border-radius: 6px;
-}
-
-.point {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: #e74c3c;
-  border: 2px solid white;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.point:hover .point-label {
-  display: block;
-}
-
-.point-label {
-  display: none;
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: white;
-  border: 1px solid #ccc;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 0.85em;
-  white-space: nowrap;
-  color: #222;
-}
-
-.gallery-2col {
-  display: flex;
-  gap: 15px;
-  max-width: 900px;
-  margin: 60px auto;
-  padding: 0 30px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.gallery-2col .image-bloc {
-  width: calc(33.333% - 10px);
-}
-
-.gallery .image-bloc:nth-child(3n+1):nth-last-child(2),
-.gallery .image-bloc:nth-child(3n+2):nth-last-child(1) {
-  margin: 0 auto;
-}
-
-/* TEXTE PREVIEW SOUS IMAGE */
-.texte-preview {
-  font-size: 0.95em;
-  line-height: 1.5;
-  color: #000000;
-  margin-top:10px;
-  margin-bottom: 0;
-}
-
-.texte-preview .lire-suite {
-  color: #7BB5D4;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.texte-preview .lire-suite:hover {
-  text-decoration: underline;
-}
-
-/* SECTIONS DU POP-UP */
-.popup-section {
-  margin-bottom: 20px;
-}
-
-.popup-subtitle {
-  font-weight: bold;
-  font-size: 1.1em;
-  color: #3B6E4A;
-  margin-bottom: 8px;
-  margin-top: 20px;
-  border-bottom: 1px solid #e0d5c5;
-  padding-bottom: 4px;
-}
-
-.popup-subtitle:first-child {
-  margin-top: 0;
-}
-
-.popup-content {
-  font-size: 1em;
-  line-height: 1.8;
-  color: #444;
-  margin-bottom: 10px;
-}
-
-.popup-evolution-img {
-  width: 100%;
-  border-radius: 4px;
-  margin-top: 10px;
-}
-
-#retour-haut {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  padding: 10px 16px;
-  background-color: #3B6E4A;
-  color: white;
-  border: none;
-  border-radius: 20px;
-  font-size: 0.9em;
-  font-family: Georgia, serif;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: 999;
-}
-
-#retour-haut.visible {
-  opacity: 1;
-}
-
-#retour-haut:hover {
-  background-color: #DCC4A4;
-  color: #333;
-}
-
-/* PHOTO PLEINE LARGEUR */
-.banniere {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  margin: 40px 0 0 0;
-}
-
-.credit-banniere {
-  background-color: #DCC4A4;
-  margin: 0;
-  padding: 4px 12px;
-  text-align: right;
-}
-
-.credit-image.credit-banniere {
-  margin-top: 0;
-}
-
-/* CHIFFRES CLÉS */
-.chiffres-cles {
-  background-color: #DCC4A4;
-  display: flex;
-  justify-content: center;
-  gap: 60px;
-  padding: 50px 30px;
-  flex-wrap: wrap;
-}
-
-.chiffre-bloc {
-  text-align: center;
-}
-
-.chiffre-nombre {
-  font-size: 3em;
-  font-weight: bold;
-  color: #3B6E4A;
-  display: block;
-}
-
-.chiffre-label {
-  font-size: 1em;
-  color: #444;
-  font-style: italic;
-  margin-top: 6px;
-  display: block;
-}
-  #nav-communes {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
-    background: rgba(220, 196, 164, 0.97);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border-bottom: 1px solid #c4a97a;
-    box-shadow: 0 2px 10px rgba(59, 110, 74, 0.1);
-    font-family: Georgia, serif;
-  }
- 
-  #nav-communes .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
- 
-  #nav-communes .nav-label {
-    font-size: 0.75em;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #3B6E4A;
-    margin-right: 10px;
-    white-space: nowrap;
-    font-style: italic;
-  }
- 
-  #nav-communes a {
-    display: inline-block;
-    padding: 5px 14px;
-    font-size: 0.9em;
-    font-family: Georgia, serif;
-    color: #000000;
-    text-decoration: none;
-    border-radius: 20px;
-    border: 1px solid transparent;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
-    white-space: nowrap;
-  }
- 
-  #nav-communes a:hover,
-  #nav-communes a.active {
-    background: #3B6E4A;
-    border-color: #3B6E4A;
-    color: #ffffff;
-  }
- 
-  body {
-    padding-top: 50px !important;
-  }
- 
-  @media (max-width: 600px) {
-    #nav-communes .nav-inner {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      justify-content: flex-start;
-      scrollbar-width: none;
-      padding: 10px 16px;
-    }
-    #nav-communes .nav-inner::-webkit-scrollbar { display: none; }
-    #nav-communes .nav-label { display: none; }
-    #nav-communes a { font-size: 0.85em; padding: 4px 11px; }
-    body { padding-top: 46px !important; }
-  }
-
-  .credit-image {
-  margin-top: 4px;
-  color: #666;
-  font-size: 0.8em;
-  font-style: italic;
-}
-
-.popup .credit-image {
-  margin: -8px 0 16px;
-}
-
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" >
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 </head>
 <body>
-
-  
-<nav id="nav-communes" role="navigation" aria-label="Navigation par commune">
-  <div class="nav-inner">
-    <span class="nav-label">Communes</span>
-    <!-- Remplacez chaque href par l'ancre correspondante dans votre page -->
-  <a href="#section3">Orsières</a>
-  <a href="#section4">Bagnes</a>
-  <a href="#section5">Trient</a>
-  <a href="#section6">Finhaut</a>
-  <a href="#section7">Sembrancher</a>
-  <a href="#section8">Liddes</a>
-  <a href="#section9">Salvan</a>
-  <a href="#section10">Bourg Saint-Pierre</a>
-  </div>
-</nav>
 
 <script>
   (function () {
@@ -540,14 +57,36 @@
 </script>
 
   <!-- TITRE -->
-  <div class="hero">
-    <h1>Les fours banals (Entremont et vallée du Trient)</h1>
-  </div>
+<header id="intro">
+	<div class="intro-inner">
+		<a href="index.html" class="header-home-link" onclick="window.location.href = window.location.pathname; return false;" title="Retour à l'accueil">
+		  <div id="intro-header">
+			<div>
+			  <h1>Fours banals</h1>
+			  <p class="intro-subtitle">Entremont &amp; Vallée du Trient</p>
+			</div>
+		  </div>
+		</a>
+		 
+		<nav id="nav-communes" role="navigation" aria-label="Navigation par commune">
+			<div class="nav-inner">
+				  <a href="#section10">Bourg Saint-Pierre</a>
+				  <a href="#section6">Finhaut</a>
+				  <a href="#section8">Liddes</a>
+				  <a href="#section3">Orsières</a>
+				  <a href="#section9">Salvan</a>
+				  <a href="#section7">Sembrancher</a>
+				  <a href="#section5">Trient</a>
+				  <a href="#section4">Val de Bagnes</a>	  
+			</div>
+		</nav>
+	</div>		
+</header>
 
   <!-- SECTION 1 -->
   <div class="section">
     <h2>Contexte du projet</h2>
-    <p>Le présent projet découle d'un inventaire des pratiques effectué dans la région de l'Entremont et la vallée du Trient, fondé sur 29 entretiens. Il s'agit d'un projet réalisé par quatre étudiantes du Master en géographie, environnement et aménagement de l'Université de Lausanne. Le projet est mené en collaboration avec le Centre régional d'études des populations alpines (CREPA).</p>
+    <p>Le présent projet découle d'un inventaire des pratiques effectué dans la région de l'Entremont et la vallée du Trient, fondé sur 29 entretiens. Il s'agit d'un projet réalisé par quatre étudiantes du Master en géographie, environnement et aménagement de l'Université de Lausanne, Maud Ecuyer, Alexia Rousseau, Sasha Gex-Collet et Daniela Oldenburg. Le projet est mené en collaboration avec le Centre régional d'études des populations alpines (CREPA).</p>
   </div>
 
   <!-- SECTION 1 -->
@@ -585,7 +124,7 @@
 
   <!-- PHOTO BANNIÈRE -->
 
-<img src="images/carte/imgintro.jpg" alt="Four banal en activité" class="banniere">
+<img loading="lazy" src="images/carte/imgintro.jpg" alt="Four banal en activité" class="banniere">
 <p class="credit-image credit-banniere">Crédit photo : Elizabeth Loye</p>
 
 <!-- CHIFFRES CLÉS -->
@@ -604,377 +143,469 @@
   </div>
 </div>
 
-  <!-- SECTION 2 -->
-  <div class="section">
-    <h2 style="text-align: center;">Où se situent ces fours actifs ?</h2>
-   </div> 
+<div class="section">
+	<h2 style="text-align: center;">Où se situent ces fours actifs ?</h2>
+</div> 
 
 <!-- CARTE -->
 <div class="carte-container">
-  <img src="images/carte/carte_q3.jpg" alt="Carte" class="carte-img">
+	<!-- ══ Application carte ══ -->
+	<div id="app">
 
-  <!-- POINT 1 -->
-  <a href="#section3" class="point" style="top: 62%; left: 38%;">
-    <span class="point-label">Orsières</span>
-  </a>
+	  <!-- ══ Sidebar gauche — filtres (toujours visible sur desktop) ══ -->
+	  <div id="sidebar">
+		<div class="sidebar-header">
+		  <h1>Fours banals</h1>
+		  <div class="subtitle">Entremont &amp; Vallée du Trient</div>
+		</div>
+		<div class="filters-section">
+		  <div class="filters-top">
+			<h2>Filtres</h2>
+			<button id="reset-btn">✕ Réinitialiser</button>
+		  </div>
+		  <div class="filter-group">
+			<label class="filter-label" for="f-commune">Commune</label>
+			<select class="filter-select" id="f-commune"><option value="">Toutes</option></select>
+		  </div>
+		  <div class="filter-group">
+			<label class="filter-label" for="f-gouvernance">Gouvernance</label>
+			<select class="filter-select" id="f-gouvernance"><option value="">Toutes</option></select>
+		  </div>
+		  <div class="filter-group">
+			<label class="filter-label" for="f-frequence">Fréquence des fournées</label>
+			<select class="filter-select" id="f-frequence">
+			  <option value="">Toutes</option>
+			  <option value="1x/an">1x/an</option>
+			  <option value="2x/an">2x/an</option>
+			  <option value="3x/an ou plus">3x/an ou plus</option>
+			  <option value="Régulier (mensuel+)">Régulier (mensuel +)</option>
+			</select>
+		  </div>
+		  <div class="filter-group">
+			<div class="checkbox-row">
+			  <input type="checkbox" id="f-cereales">
+			  <label for="f-cereales">Céréales cultivées localement uniquement</label>
+			</div>
+		  </div>
+		</div>
+		<div class="count-badge">
+		  <strong id="count-num">—</strong>
+		  <span id="count-label">fours affichés</span>
+		</div>
+	  </div>
 
-  <!-- POINT 2 -->
-  <a href="#section4" class="point" style="top: 51%; left: 67%;">
-    <span class="point-label">Bagnes</span>
-  </a>
-  <!-- POINT 3 -->
-  <a href="#section5" class="point" style="top: 43%; left: 26%;">
-    <span class="point-label">Trient</span>
-  </a>
+	  <!-- ══ Zone principale ══ -->
+	  <div id="main">
+		<!-- Barre mobile -->
+		<div id="mobile-bar">
+		  <h1>Fours banals<span>Entremont &amp; Vallée du Trient</span></h1>
+		  <div id="mobile-count">— fours</div>
+		  <button id="filter-toggle-btn">
+			<svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 2h12M3 6h8M5 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+			Filtres
+			<span id="filter-badge"></span>
+		  </button>
+		  <button id="about-btn" aria-label="À propos">ⓘ</button>
+		</div>
 
-  <!-- POINT 4 -->
-  <a href="#section6" class="point" style="top: 31%; left: 20%;">
-    <span class="point-label">Finhaut</span>
-  </a>
+		<!-- Modal À propos (mobile) -->
+		<div id="about-modal">
+		  <div id="about-modal-overlay"></div>
+		  <div id="about-modal-panel">
+			<button id="about-close-btn" aria-label="Fermer">✕</button>
+			<h2>Fours banals</h2>
+			<p class="about-subtitle">Entremont &amp; Vallée du Trient</p>
+			<p>Les fours banals, aussi appelés fours communautaires, de l'Entremont et de la Vallée du Trient sont des lieux de rencontre, de partage et de transmission entre les générations. Cette carte recense les fours actuellement actifs dans ces deux régions du Valais, sur la base d'entretiens menés par quatre étudiantes du Master en géographie, environnement et aménagement de l'Université de Lausanne, dans le cadre d'un projet de recherche conduit en collaboration avec le Centre régional d'étude des populations alpines (CREPA). Elle permet d'explorer les pratiques, les modes de gouvernance et les rythmes de chaque four. Pour en savoir plus sur l'historique des fours, <a href="https://alexiarousseau.github.io/four_banals/" target="_blank">cliquez ici</a>.</p>
+			<p style="margin-top:14px; font-size:12px; color:var(--muted);">© Daniela Oldenburg, 2026 — Université de Lausanne</p>
+		  </div>
+		</div>
 
-    <!-- POINT 5 -->
-  <a href="#section7" class="point" style="top: 29.5%; left: 50.5%;">
-    <span class="point-label">Sembrancher</span>
-  </a>
+		<!-- Drawer filtres mobile -->
+		<div id="mobile-drawer">
+		  <div id="mobile-drawer-overlay"></div>
+		  <div id="mobile-drawer-panel">
+			<div class="mobile-filters-top">
+			  <h2>Filtres</h2>
+			  <div style="display:flex;align-items:center;gap:8px;">
+				<button id="mobile-reset-btn">✕ Réinitialiser</button>
+				<button id="drawer-close-btn" aria-label="Fermer">✕</button>
+			  </div>
+			</div>
+			<div class="filter-group">
+			  <label class="filter-label" for="f-commune-m">Commune</label>
+			  <select class="filter-select" id="f-commune-m"><option value="">Toutes</option></select>
+			</div>
+			<div class="filter-group">
+			  <label class="filter-label" for="f-gouvernance-m">Gouvernance</label>
+			  <select class="filter-select" id="f-gouvernance-m"><option value="">Toutes</option></select>
+			</div>
+			<div class="filter-group">
+			  <label class="filter-label" for="f-frequence-m">Fréquence des fournées</label>
+			  <select class="filter-select" id="f-frequence-m">
+				<option value="">Toutes</option>
+				<option value="1x/an">1x/an</option>
+				<option value="2x/an">2x/an</option>
+				<option value="3x/an ou plus">3x/an ou plus</option>
+				<option value="Régulier (mensuel+)">Régulier (mensuel +)</option>
+			  </select>
+			</div>
+			<div class="filter-group">
+			  <div class="checkbox-row">
+				<input type="checkbox" id="f-cereales-m">
+				<label for="f-cereales-m">Céréales cultivées localement uniquement</label>
+			  </div>
+			</div>
+		  </div>
+		</div>
 
-    <!-- POINT 6 -->
-  <a href="#section8" class="point" style="top: 56%; left: 53%;">
-    <span class="point-label">Liddes</span>
-  </a>
+		<div id="map"></div>
 
-    <!-- POINT 7 -->
-  <a href="#section9" class="point" style="top: 20%; left: 20%;">
-    <span class="point-label">Salvan</span>
-  </a>
+		<!-- Flèche nord -->
+		<div id="north-arrow">
+		  <span>N</span>
+		  <svg width="22" height="28" viewBox="0 0 22 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<polygon points="11,1 21,27 11,21 1,27" fill="none" stroke="#2a2318" stroke-width="2" stroke-linejoin="round"/>
+		  </svg>
+		</div>
 
-    <!-- POINT 8 -->
-  <a href="#section10" class="point" style="top: 78%; left: 54%;">
-    <span class="point-label">Bourg Saint-Pierre</span>
-  </a>
+		<!-- Carte flottante de détail (desktop, insérée dans #main via JS pour position:absolute) -->
+		<div id="detail-sidebar">
+		  <button id="detail-close-btn" aria-label="Fermer">✕</button>
+		  <div id="detail-sidebar-header"></div>
+		  <div id="detail-content"></div>
+		</div>
 
+		<!-- Overlay fermeture bottom sheet (mobile) -->
+		<div id="bottom-sheet-overlay"></div>
+
+		<!-- Bottom sheet détail (mobile) -->
+		<div id="bottom-sheet">
+		  <div id="bottom-sheet-handle"></div>
+		  <button id="bottom-sheet-close" aria-label="Fermer">✕</button>
+		  <div id="bottom-sheet-content"></div>
+		</div>
+
+	  </div>
+	</div>
 </div>
 
+<div class="section">
+    <h2 style="text-align: center;">Les fours en détails et par commune</h2>
+</div> 
 
-  <!-- SECTION 1 -->
-  <div class="section">
-    <p> Afin de visualiser précisément l'emplacement de chacun des fours, veuillez vous référer à cette <a href="https://danielaoldenburg.github.io/fours-entremont-trient/">carte</a>. </p>
-  </div>
 
-    <!-- SECTION 3 -->
-  <div class="section" id="section3"> 
-    <h2>Orsières</h2>
-  </div>
-
-<!-- GALERIE 12 IMAGES -->
-
-<div class="gallery">
-
-  <div class="image-bloc">
-    <p class="image-titre">La Rosière</p>
-    <img src="images/fours/larosiere.jpg" alt="Image 1"
-         onclick="ouvrirPopup('images/fours/larosiere.jpg', 'Les familles s\'inscrivent à l\'avance pour leur place durant la semaine. Il y a un tournus concernant le nettoyage et le chauffage du four (la personne qui chauffe doit fournir plus de bois). Chaque famille a sa propre recette.', '', 'images/frise/larosiere.png')">
-    <p class="credit-image">Crédit photo : Alexia Rousseau</p>
-         <p class="texte-preview">Les familles s'inscrivent à l'avance pour leur place durant la semaine. Il y a un tournus concernant le nettoyage et le chauffage du four... <span class="lire-suite" onclick="ouvrirPopup('images/fours/larosiere.jpg', 'Les familles s\'inscrivent à l\'avance pour leur place durant la semaine. Il y a un tournus concernant le nettoyage et le chauffage du four (la personne qui chauffe doit fournir plus de bois). Chaque famille a sa propre recette.', '', 'images/frise/larosiere.png')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Prassumy</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 2"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Une transmission orale de génération en génération a lieu. Les traditions se transmettent en voyant les autres le faire. Il y a une quinzaine de cuites par années, organisées par tirage au sort, avec deux consorts par jour. Chaque famille fait sa pâte avec la recette familiale. En général, les dames font les pains et les miches et les hommes chauffent le four et cuisent les pains. ', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-         <p class="texte-preview">Une transmission orale de génération en génération a lieu. Les traditions se transmettent en voyant les autres... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Une transmission orale de génération en génération a lieu. Les traditions se transmettent en voyant les autres le faire. Il y a une quinzaine de cuites par an, organisées par tirage au sort, avec deux consorts par jour. Chaque famille fait sa pâte avec la recette familiale. En général, les dames font les pains et les miches et les hommes chauffent le four et cuisent les pains. ', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Soulalex</p>
-    <img src="images/fours/fap_soulalex_orsieres.jpg" alt="Image 3"
-         onclick="ouvrirPopup('images/fours/fap_soulalex_orsieres.jpg', 'Le comité qui effectue sa propre recette. Un repas est organisé durant les jours de cuite. Tout le monde peut entrer dans la société, si ceux-ci sont investis et motivés. Il y a une volonté de garder des recettes traditionnelles et ancestrales. Des cartes de commandes sont envoyées à chacun des membres et leurs amis. Tout est vendu dans le magasin.Les cuites ont lieu à Pâques et à la Toussaint', '', '')">
-    <p class="credit-image">Crédit photo : Maud Ecuyer</p>
-    <p class="texte-preview">Le comité effectue sa propre recette. Un repas est organisé durant les jours de cuite. Tout le monde peut... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_soulalex_orsieres.jpg', 'Le comité qui effectue sa propre recette. Un repas est organisé durant les jours de cuite. Tout le monde peut entrer dans la société, si ceux-ci sont investis et motivés. Il y a une volonté de garder des recettes traditionnelles et ancestrales. Des cartes de commandes sont envoyées à chacun des membres et leurs amis. Tout est vendu dans le magasin. Les cuites ont lieu à Pâques et à la Toussaint', '', '')">Lire la suite</span></p>
-  </div>
-
-  <div class="image-bloc">
-    <p class="image-titre">Reppaz</p>
-    <img src="images/fours/four reppaz- Formaz 7.jpg" alt="Image 4"
-         onclick="ouvrirPopup('images/fours/four reppaz- Formaz 7.jpg', 'Chaque famille s\'organise (recettes, pratiques etc..). Une fois le four allumé, c\'est un tournus de qui l\'utilise. Le four a une capacité de 120 pains. Les fournées ont lieu deux fois par année, soit à la fin avril et à la fin novembre.', '', '')">
-    <p class="credit-image">Crédit photo : Christian Fromaz</p>
-    <p class="texte-preview">Chaque famille s'organise avec ses recettes et pratiques. Une fois le four allumé, c'est un tournus de qui... <span class="lire-suite" onclick="ouvrirPopup('images/fours/four reppaz- Formaz 7.jpg', 'Chaque famille s\'organise (recettes, pratiques etc..). Une fois le four allumé, c\'est un tournus de qui l\'utilise. Le four a une capacité de 120 pains. Les fournées ont lieu deux fois par année, soit à la fin avril et à la fin novembre.', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Chez-les-Reuses</p>
-    <img src="images/fours/fap_chezlesreuses_orsieres.jpg" alt="Image 5"
-         onclick="ouvrirPopup('images/fours/fap_chezlesreuses_orsieres.jpg', 'Tout est distribué aux membres du consortage. Chaque consort fait son pain et sa spécialité. Les fournées n\'ont pas de visées communautaires. Une fournée par année à lieu, au début novembre.', '', '')">
-    <p class="credit-image">Crédit photo : Maud Ecuyer </p>
-    <p class="texte-preview">Tout est distribué aux membres du consortage. Chaque consort fait son pain et sa spécialité. Les fourn... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_chezlesreuses_orsieres.jpg', 'Tout est distribué aux membres du consortage. Chaque consort fait son pain et sa spécialité. Les fournées n\'ont pas de visées communautaires. Une fournée par année a lieu, au début novembre.', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Commeire</p>
-    <img src="images/fours/fap_commeire_orsieres.JPG" alt="Image 6"
-         onclick="ouvrirPopup('images/fours/fap_commeire_orsieres.JPG', 'Le four est chauffé durant la semaine, puis la fournée a lieu le samedi, suivi d\'une raclette. La cuite au four banal est continué pour garder la tradition. Il y a seulement une recette de pain. Le pain est réservé à l\'avance (peu de vente directe). Les fournées ont lieu à la mi mai et la mi novembre.', '', '')">
-    <p class="credit-image">Crédit photo : Michel Ronc </p>
-    <p class="texte-preview">Le four est chauffé durant la semaine, puis la fournée a lieu le samedi, suivi d'une raclette. La cuite... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Le four est chauffé durant la semaine, puis la fournée a lieu le samedi, suivi d\'une raclette. La cuite au four banal est continuée pour garder la tradition. Il y a seulement une recette de pain. Le pain est réservé à l\'avance (peu de vente directe). Les fournées ont lieu à la mi mai et la mi novembre.', '', '')">Lire la suite</span></p>
-  </div>
-
-  <div class="image-bloc">
-    <p class="image-titre">Somlaproz</p>
-    <img src="images/fours/fap_somlaproz_orsieres.jpg" alt="Image 7"
-            onclick="ouvrirPopup('images/fours/fap_somlaproz_orsieres.jpg', 'Les pains sont cuits trois fois par années, en décembrem avril et septembre. Le four a été rénové en 1974, puis de travaux ponctuels ont été effectués. Aucune coupure est notable, il a toujours été en fonction. Chaque famille s\'organise pour ses propres fournées, avec sa propre recette, principalement seigle et farine mi-blanche. La spécialité de ce four est les Cougnouls, soit une galette de pommes et farine.', '', '')">
-    <p class="credit-image">Crédit photo : Maud Ecuyer</p>
-    <p class="texte-preview">Les pains sont cuits trois fois par années, en décembrem avril et septembre. Le four a été rénové en 1974, puis de travaux ponctuels ont été effectués. Aucune coupure est notable, il a toujours été en fonction. Chaque famille s'organise pour ses propres fournées, avec sa propre recette, principalement seigle et farine mi-blanche. La spécialité de ce four est les Cougnouls, soit une galette de pommes et farine. <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_somlaproz_orsieres.jpg', 'Les pains sont cuits trois fois par années, en décembrem avril et septembre. Le four a été rénové en 1974, puis de travaux ponctuels ont été effectués. Aucune coupure est notable, il a toujours été en fonction. Chaque famille s\'organise pour ses propres fournées, avec sa propre recette, principalement seigle et farine mi-blanche. La spécialité de ce four est les Cougnouls, soit une galette de pommes et farine.', '', '')">Lire la suite</span></p>
-  </div>
+<section id="communes-explorer">
+	<div class="tabs-bar" role="tablist" aria-label="Galeries par commune">
+		<button class="tab-btn active" role="tab" aria-selected="true" data-target="section10">Bourg Saint-Pierre <span class="tab-count">1</span></button>
+		<button class="tab-btn" role="tab" aria-selected="false" data-target="section6">Finhaut <span class="tab-count">1</span></button>
+		<button class="tab-btn" role="tab" aria-selected="false" data-target="section8">Liddes <span class="tab-count">2</span></button>
+		<button class="tab-btn" role="tab" aria-selected="false" data-target="section3">Orsières <span class="tab-count">11</span></button>
+		<button class="tab-btn" role="tab" aria-selected="false" data-target="section9">Salvan <span class="tab-count">2</span></button>
+		<button class="tab-btn" role="tab" aria-selected="false" data-target="section7">Sembrancher <span class="tab-count">1</span></button>
+		<button class="tab-btn" role="tab" aria-selected="false" data-target="section5">Trient <span class="tab-count">2</span></button>
+		<button class="tab-btn" role="tab" aria-selected="false" data-target="section4">Val de Bagnes <span class="tab-count">9</span></button>
+	</div>
   
-  <div class="image-bloc">
-    <p class="image-titre">Arlaches</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 8"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Biolley</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 9"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
-  </div>
+	<!-- Conteneur des galeries (1 seule visible à la fois) -->
+	<div class="tabs-panels">
+		<div id="section10" class="tab-panel active" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Bourg Saint-Pierre</h2>
+				<p>1 four banal recensé dans la commune</p>
+			</div>
+			<div class="fours-grid">
+				<div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">Bourg Saint-Pierre</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', ' Le four a été remis en état en 2012 à l\'occasion de l\'exposition temporaire &quot;Pain de la terre, pain du ciel&quot;. Il existe un livre que l\'on trouve à l\'Hospice et qui présente cette exposition. Le four a été mis hors service en été 2025 lors de la restauration de la toiture du bâtiment St-Louis, en raison de la trop grande proximité avec une auberge, un musée et des chiens (3 entités dans un espace réduit) avec le four - et les soucis incendie qui vont avec - situé presque au fond des escaliers de secours.', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+						 <p class="texte-preview">Le four a été remis en état en 2012 à l'occasion de l'exposition temporaire... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Le four a été remis en état en 2012 à l\'occasion de l\'exposition temporaire &quot;Pain de la terre, pain du ciel&quot;. Il existe un livre que l\'on trouve à l\'Hospice et qui présente cette exposition. Le four a été mis hors service en été 2025 lors de la restauration de la toiture du bâtiment St-Louis, en raison de la trop grande proximité avec une auberge, un musée et des chiens (3 entités dans un espace réduit) avec le four - et les soucis incendie qui vont avec - situé presque au fond des escaliers de secours.', '', '')">Lire la suite</span></p>
+				  </div>
+				</div>
+			</div>			
+		</div>
+		<div id="section6" class="tab-panel" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Finhaut</h2>
+				<p>1 four banal recensé dans la commune</p>
+			</div>
+			<div class="fours-grid">
+				<div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">Finhaut</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont préparés et précuits par un boulanger, puis finis et vendus au four à pain. Des pizzas sont préparées et vendues le midi (14-18.-).Au total, 180 pains et une centaine de pizzas par par le four banal lors de la cuite!', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Les pains sont préparés et précuits par un boulanger, puis finis et vendus au four à pain. Des... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont préparés et précuits par un boulanger, puis finis et vendus au four à pain. Des pizzas sont préparées et vendues le midi (14-18.-).Au total, 180 pains et une centaine de pizzas par le four banal lors de la cuite !', '', '')">Lire la suite</span></p>
+				  </div>
+				</div>
+			</div>				
+		</div>
+		<div id="section8" class="tab-panel" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Liddes</h2>
+				<p>2 fours banals recensés dans la commune</p>	
+			</div>
+			<div class="fours-grid">
+				<div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">La Chenoz</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 1"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
+				  </div>
 
-  <div class="image-bloc">
-    <p class="image-titre">Verlonne</p>
-    <img src="images/fours/verlonne.jpg" alt="Image 10"
-         onclick="ouvrirPopup('images/fours/verlonne.jpg', 'Une fois par année, le consortage se réunit pour une journée de cuite. La cuite de pain est une raison de se rencontrer, et la tradition est perpétuer afin de garder ces moments hors temps, où tout ce qui compte est le partage.', '', '')">
-    <p class="credit-image">Crédit photo : Alexia Rousseau</p>
-    <p class="texte-preview">Une fois par année, le consortage se réunit pour une journée de cuite. La cuite de pain est une raison... <span class="lire-suite" onclick="ouvrirPopup('images/fours/verlonne.jpg', 'Une fois par année, le consortage se réunit pour une journée de cuite. La cuite de pain est une raison de se rencontrer, et la tradition est perpétuée afin de garder ces moments hors temps, où tout ce qui compte est le partage.', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">La Douay</p>
-    <img src="images/fours/fap_ladouay_orsiere.jpg" alt="Image 11"
-         onclick="ouvrirPopup('images/fours/fap_ladouay_orsiere.jpg', 'Aucune festivité n\'est organisé autour des fournées. La fournée annuelle a lieu mi octobre.', '', '')">
-    <p class="credit-image">Crédit photo : Maud Ecuyer </p>
-    <p class="texte-preview">Aucune festivité n'est organisée autour des fournées. La fournée annuelle a lieu mi octobre. <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_ladouay_orsiere.jpg', 'Aucune festivité n\'est organisée autour des fournées. La fournée annuelle a lieu mi octobre.', '', '')">Lire la suite</span></p>
-  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Chandonne</p>
+					<img loading="lazy" src="images/fours/fap_chandonne_liddes.jpeg" alt="Image 2"
+						 onclick="ouvrirPopup('images/fours/fap_chandonne_liddes.jpeg', 'Chaque famille fait sa fournée (jusqu\'à 120 pains). Deux fournées sont effectuées pour la vente en août (fête du village). De plus, une fournée a lieu a la fin avril et fin décembre.')">
+					<p class="credit-image">Crédit photo : Hervé Darbellay</p>
+					<p class="texte-preview">Chaque famille fait sa fournée (jusqu'à 120 pains). Deux fournées sont effectuées pour la vente... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_chandonne_liddes.jpeg', 'Chaque famille fait sa fournée (jusqu\'\u00e0 120 pains). Deux fournées sont effectuées pour la vente en août (fête du village). De plus, une fournée a lieu a la fin avril et fin décembre.')">Lire la suite</span></p>  </div>
+				</div>
+			</div>				
+		</div>
+		<div id="section3" class="tab-panel" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Orsières</h2>
+				<p>11 fours banals recensés dans la commune</p>
+			</div>
+			<div class="fours-grid">
+				<div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">La Rosière</p>
+					<img loading="lazy" src="images/fours/larosiere.jpg" alt="Image 1"
+						 onclick="ouvrirPopup('images/fours/larosiere.jpg', 'Les familles s\'inscrivent à l\'avance pour leur place durant la semaine. Il y a un tournus concernant le nettoyage et le chauffage du four (la personne qui chauffe doit fournir plus de bois). Chaque famille a sa propre recette.', '', 'images/frise/larosiere.png')">
+					<p class="credit-image">Crédit photo : Alexia Rousseau</p>
+						 <p class="texte-preview">Les familles s'inscrivent à l'avance pour leur place durant la semaine. Il y a un tournus concernant le nettoyage et le chauffage du four... <span class="lire-suite" onclick="ouvrirPopup('images/fours/larosiere.jpg', 'Les familles s\'inscrivent à l\'avance pour leur place durant la semaine. Il y a un tournus concernant le nettoyage et le chauffage du four (la personne qui chauffe doit fournir plus de bois). Chaque famille a sa propre recette.', '', 'images/frise/larosiere.png')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Prassumy</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 2"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Une transmission orale de génération en génération a lieu. Les traditions se transmettent en voyant les autres le faire. Il y a une quinzaine de cuites par années, organisées par tirage au sort, avec deux consorts par jour. Chaque famille fait sa pâte avec la recette familiale. En général, les dames font les pains et les miches et les hommes chauffent le four et cuisent les pains. ', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+						 <p class="texte-preview">Une transmission orale de génération en génération a lieu. Les traditions se transmettent en voyant les autres... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Une transmission orale de génération en génération a lieu. Les traditions se transmettent en voyant les autres le faire. Il y a une quinzaine de cuites par an, organisées par tirage au sort, avec deux consorts par jour. Chaque famille fait sa pâte avec la recette familiale. En général, les dames font les pains et les miches et les hommes chauffent le four et cuisent les pains. ', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Soulalex</p>
+					<img loading="lazy" src="images/fours/fap_soulalex_orsieres.jpg" alt="Image 3"
+						 onclick="ouvrirPopup('images/fours/fap_soulalex_orsieres.jpg', 'Le comité qui effectue sa propre recette. Un repas est organisé durant les jours de cuite. Tout le monde peut entrer dans la société, si ceux-ci sont investis et motivés. Il y a une volonté de garder des recettes traditionnelles et ancestrales. Des cartes de commandes sont envoyées à chacun des membres et leurs amis. Tout est vendu dans le magasin.Les cuites ont lieu à Pâques et à la Toussaint', '', '')">
+					<p class="credit-image">Crédit photo : Maud Ecuyer</p>
+					<p class="texte-preview">Le comité effectue sa propre recette. Un repas est organisé durant les jours de cuite. Tout le monde peut... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_soulalex_orsieres.jpg', 'Le comité qui effectue sa propre recette. Un repas est organisé durant les jours de cuite. Tout le monde peut entrer dans la société, si ceux-ci sont investis et motivés. Il y a une volonté de garder des recettes traditionnelles et ancestrales. Des cartes de commandes sont envoyées à chacun des membres et leurs amis. Tout est vendu dans le magasin. Les cuites ont lieu à Pâques et à la Toussaint', '', '')">Lire la suite</span></p>
+				  </div>
 
-</div>
+				  <div class="image-bloc">
+					<p class="image-titre">Reppaz</p>
+					<img loading="lazy" src="images/fours/four reppaz- Formaz 7.jpg" alt="Image 4"
+						 onclick="ouvrirPopup('images/fours/four reppaz- Formaz 7.jpg', 'Chaque famille s\'organise (recettes, pratiques etc..). Une fois le four allumé, c\'est un tournus de qui l\'utilise. Le four a une capacité de 120 pains. Les fournées ont lieu deux fois par année, soit à la fin avril et à la fin novembre.', '', '')">
+					<p class="credit-image">Crédit photo : Christian Fromaz</p>
+					<p class="texte-preview">Chaque famille s'organise avec ses recettes et pratiques. Une fois le four allumé, c'est un tournus de qui... <span class="lire-suite" onclick="ouvrirPopup('images/fours/four reppaz- Formaz 7.jpg', 'Chaque famille s\'organise (recettes, pratiques etc..). Une fois le four allumé, c\'est un tournus de qui l\'utilise. Le four a une capacité de 120 pains. Les fournées ont lieu deux fois par année, soit à la fin avril et à la fin novembre.', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Chez-les-Reuses</p>
+					<img loading="lazy" src="images/fours/fap_chezlesreuses_orsieres.jpg" alt="Image 5"
+						 onclick="ouvrirPopup('images/fours/fap_chezlesreuses_orsieres.jpg', 'Tout est distribué aux membres du consortage. Chaque consort fait son pain et sa spécialité. Les fournées n\'ont pas de visées communautaires. Une fournée par année à lieu, au début novembre.', '', '')">
+					<p class="credit-image">Crédit photo : Maud Ecuyer </p>
+					<p class="texte-preview">Tout est distribué aux membres du consortage. Chaque consort fait son pain et sa spécialité. Les fourn... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_chezlesreuses_orsieres.jpg', 'Tout est distribué aux membres du consortage. Chaque consort fait son pain et sa spécialité. Les fournées n\'ont pas de visées communautaires. Une fournée par année a lieu, au début novembre.', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Commeire</p>
+					<img loading="lazy" src="images/fours/fap_commeire_orsieres.JPG" alt="Image 6"
+						 onclick="ouvrirPopup('images/fours/fap_commeire_orsieres.JPG', 'Le four est chauffé durant la semaine, puis la fournée a lieu le samedi, suivi d\'une raclette. La cuite au four banal est continué pour garder la tradition. Il y a seulement une recette de pain. Le pain est réservé à l\'avance (peu de vente directe). Les fournées ont lieu à la mi mai et la mi novembre.', '', '')">
+					<p class="credit-image">Crédit photo : Michel Ronc </p>
+					<p class="texte-preview">Le four est chauffé durant la semaine, puis la fournée a lieu le samedi, suivi d'une raclette. La cuite... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_commeire_orsieres.JPG', 'Le four est chauffé durant la semaine, puis la fournée a lieu le samedi, suivi d\'une raclette. La cuite au four banal est continuée pour garder la tradition. Il y a seulement une recette de pain. Le pain est réservé à l\'avance (peu de vente directe). Les fournées ont lieu à la mi mai et la mi novembre.', '', '')">Lire la suite</span></p>
+				  </div>
+
+				  <div class="image-bloc">
+					<p class="image-titre">Somlaproz</p>
+					<img loading="lazy" src="images/fours/fap_somlaproz_orsieres.jpg" alt="Image 7"
+							onclick="ouvrirPopup('images/fours/fap_somlaproz_orsieres.jpg', 'Les pains sont cuits trois fois par années, en décembrem avril et septembre. Le four a été rénové en 1974, puis de travaux ponctuels ont été effectués. Aucune coupure est notable, il a toujours été en fonction. Chaque famille s\'organise pour ses propres fournées, avec sa propre recette, principalement seigle et farine mi-blanche. La spécialité de ce four est les Cougnouls, soit une galette de pommes et farine.', '', '')">
+					<p class="credit-image">Crédit photo : Maud Ecuyer</p>
+					<p class="texte-preview">Les pains sont cuits trois fois par années, en décembrem avril et septembre. Le four a été rénové en 1974, puis de travaux ponctuels ont été effectués. Aucune coupure est notable, il a toujours été en fonction. Chaque famille s'organise pour ses propres fournées, avec sa propre recette, principalement seigle et farine mi-blanche. La spécialité de ce four est les Cougnouls, soit une galette de pommes et farine. <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_somlaproz_orsieres.jpg', 'Les pains sont cuits trois fois par années, en décembrem avril et septembre. Le four a été rénové en 1974, puis de travaux ponctuels ont été effectués. Aucune coupure est notable, il a toujours été en fonction. Chaque famille s\'organise pour ses propres fournées, avec sa propre recette, principalement seigle et farine mi-blanche. La spécialité de ce four est les Cougnouls, soit une galette de pommes et farine.', '', '')">Lire la suite</span></p>
+				  </div>
+				  
+				  <div class="image-bloc">
+					<p class="image-titre">Arlaches</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 8"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Biolley</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 9"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
+				  </div>
+
+				  <div class="image-bloc">
+					<p class="image-titre">Verlonne</p>
+					<img loading="lazy" src="images/fours/verlonne.jpg" alt="Image 10"
+						 onclick="ouvrirPopup('images/fours/verlonne.jpg', 'Une fois par année, le consortage se réunit pour une journée de cuite. La cuite de pain est une raison de se rencontrer, et la tradition est perpétuer afin de garder ces moments hors temps, où tout ce qui compte est le partage.', '', '')">
+					<p class="credit-image">Crédit photo : Alexia Rousseau</p>
+					<p class="texte-preview">Une fois par année, le consortage se réunit pour une journée de cuite. La cuite de pain est une raison... <span class="lire-suite" onclick="ouvrirPopup('images/fours/verlonne.jpg', 'Une fois par année, le consortage se réunit pour une journée de cuite. La cuite de pain est une raison de se rencontrer, et la tradition est perpétuée afin de garder ces moments hors temps, où tout ce qui compte est le partage.', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">La Douay</p>
+					<img loading="lazy" src="images/fours/fap_ladouay_orsiere.jpg" alt="Image 11"
+						 onclick="ouvrirPopup('images/fours/fap_ladouay_orsiere.jpg', 'Aucune festivité n\'est organisé autour des fournées. La fournée annuelle a lieu mi octobre.', '', '')">
+					<p class="credit-image">Crédit photo : Maud Ecuyer </p>
+					<p class="texte-preview">Aucune festivité n'est organisée autour des fournées. La fournée annuelle a lieu mi octobre. <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_ladouay_orsiere.jpg', 'Aucune festivité n\'est organisée autour des fournées. La fournée annuelle a lieu mi octobre.', '', '')">Lire la suite</span></p>
+				  </div>
+				</div>
+			</div>	
+		</div>
+		<div id="section9" class="tab-panel" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Salvan</h2>
+				<p>2 fours banals recensés dans la commune</p>
+			</div>
+			<div class="fours-grid">
+				<div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">Tretien</p>
+					<img loading="lazy" src="images/fours/tretien.jpg" alt="Image 1"
+						 onclick="ouvrirPopup('images/fours/tretien.jpg', 'Les pains sont cuits une fois par année. La pâte est préparée dans une maison près du four, cela change à chaque fournée. La journée de cuite se déroule une fois par année. Les pains sont enfournés le samedi à 11h, puis sortis vers 12h. Des pizzas cuisent ensuite afin d\'utiliser toute la chaleur du four. Enfin, des petites patisseries sont également cuites. En soirée, une raclette a lieu à l\'école. Le dimanche, une messe suivie de la mise en drapeau a lieu. Le week-end de festivité se termine par un repas à l\'école.')">    
+					<p class="credit-image">Crédit photo : Alexia Rousseau</p>
+						 <p class="texte-preview">Les pains sont cuits une fois par année. La pâte est préparée dans une maison près du four... <span class="lire-suite" onclick="ouvrirPopup('images/fours/tretien.jpg', 'Les pains sont cuits une fois par année. La pâte est préparée dans une maison près du four, cela change à chaque fournée. La journée de cuite se déroule une fois par année. Les pains sont enfurnés le samedi à 11h, puis sorti vers 12h. Des pizzas cuisent ensuite afin d\'utiliser toute la chaleur du four. Enfin, des petites patisseries sont également cuite. En soirée, une raclette à lieu à l\'\u00e9cole. Le dimanche, une messe suivi de la mise en drapeau a lieu. Le week end de festivité se termine par un repas à l\'\u00e9cole.')">Lire la suite</span></p>  </div>
+
+				  <div class="image-bloc">
+					<p class="image-titre">Les Marécottes</p>
+					<img loading="lazy" src="images/fours/marecottes.jpg" alt="Image 2"
+						 onclick="ouvrirPopup('images/fours/marecottes.jpg', 'Les pains sont cuits une fois par année (parfois d\'autres dates sont ajoutées lors d\'occasion spéciales). Une fournée a lieu le vendredi soir et deux le samedi. Les pains sont faits et façonnés par la boulangerie Tramway à Martigny. Environ 280 pains sont produits, puis vendus (6frs) lors d\'une fête, avec des boissons également vendues. Des pizzas sont cuites après afin d\'utiliser la fin de la chaleur du four.')">
+					<p class="credit-image">Crédit photo : Alexia Rousseau</p>
+						 <p class="texte-preview">Les pains sont cuits une fois par année. Une fournée a lieu le vendredi soir et deux le samedi... <span class="lire-suite" onclick="ouvrirPopup('images/fours/marecottes.jpg', 'Les pains sont cuits une fois par année (parfois d\'autres dates sont ajoutées lors d\'occasion spéciales). Une fournée a lieu le vendredi soir et deux le samedi. Les pains sont faits et façonnés par la boulangerie Tramway à Martigny. Environ 280 pains sont produits, puis vendus (6frs) lors d\'une fête, avec des boissons également vendus. Des pizzas sont cuites après afin d\'utiliser la fin de la chaleur du four.')">Lire la suite</span></p>
+				  </div>
+				</div>
+			</div>				
+		</div>
+		<div id="section7" class="tab-panel" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Sembrancher</h2>
+				<p>1 four banal recensés dans la commune</p>
+			</div>
+			<div class="fours-grid">
+				<div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">La Garde</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont faits selon les commandes. Ensutie, un repas est cuit au four pour tous les membres. Les cuites ont lieu à Noël et à Pâques.', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Les pains sont faits selon les commandes. Ensuite, un repas est cuit au four pour tous les... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont faits selon les commandes. Ensuite, un repas est cuit au four pour tous les membres. Les cuites ont lieu à Noël et à Pâques.', '', '')">Lire la suite</span></p>
+				  </div>
+				</div>
+			</div>				
+		</div>
+		<div id="section5" class="tab-panel" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Trient</h2>
+				<p>2 fours banals recensés dans la commune</p>
+			</div>
+			<div class="fours-grid">
+				<div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">Jeurs</p>
+					<img loading="lazy" src="images/fours/fap_trient_jeurs.jpg" alt="Image 1"
+						 onclick="ouvrirPopup('images/fours/fap_trient_jeurs.jpg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée à lieu lors de la fête patronale du 1er weekend d\'août.')">
+					<p class="credit-image">Crédit photo : Daniela Oldenburg</p>
+						 <p class="texte-preview">Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Le four est allumé... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_trient_jeurs.jpg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée a lieu lors de la fête patronale du 1er weekend d\'août.')">Lire la suite</span></p>
+				  </div>
+
+				  <div class="image-bloc">
+					<p class="image-titre">Village</p>
+					<img loading="lazy" src="images/fours/trient.jpeg" alt="Image 2"
+						 onclick="ouvrirPopup('images/fours/trient.jpeg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée à lieu lors de la fête patronale du 1er weekend d\'août.')">
+					<p class="credit-image">Crédit photo : Daniela Oldenburg</p>
+						 <p class="texte-preview">Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Le four est allumé... <span class="lire-suite" onclick="ouvrirPopup('images/fours/trient.jpeg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée a lieu lors de la fête patronale du 1er weekend d\'août.')">Lire la suite</span></p>
+				  </div>
+				</div>
+			</div>				
+		</div>
+		<div id="section4" class="tab-panel" role="tabpanel">
+			<div class="commune-panel-header">
+				<h2>Val de Bagnes</h2>
+				<p>9 fours banals recensés dans la commune</p>
+			</div>
+			<div class="fours-grid">
+				  <div class="gallery">
+				  <div class="image-bloc">
+					<p class="image-titre">Vollèges</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 1"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+						 <p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Sarreyer</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 2"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont effectués en fonction des commandes, faites au préalables par les villageois (5.- pain / 8.- cressin.) Le four a une capacité de 30 pains. Les pizzas sont cuites tous les derniers vendredis du mois. La fournée des pains a lieu à Pâques, à l\'Ascension (jour du Moulin), à la St-André et le week-end avant Noël (marché villageois).', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Les pains sont effectués en fonction des commandes, faites au préalables par les... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont effectués en fonction des commandes, faites au préalables par les villageois (5.- pain / 8.- cressin.) Le four a une capacité de 30 pains. Les pizzas sont cuites tous les derniers vendredis du mois. La fournée des pains a lieu à Pâques, à l\'Ascension (jour du Moulin), à la St-André et le week-end avant Noël (marché villageois).', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Vens</p>
+					<img loading="lazy" src="images/fours/vens.jpg" alt="Image 3"
+						 onclick="ouvrirPopup('images/fours/vens.jpg', 'Les fournées ont lieu sur 2 jours. Une fête est organisée lors de la vente de pains réservés à l\'avance (environ 300 pains + 300 cressins). La cuite a lieu deux fois par années, à Noël et à la fête patronale du 15 juin (St-Bernard).', '', '')">
+					<p class="credit-image">Crédit photo : Sasha Gex-Collet</p>
+					<p class="texte-preview">Les fournées ont lieu sur 2 jours. Une fête est organisée lors de la vente de pains réservés à l'avance... <span class="lire-suite" onclick="ouvrirPopup('images/fours/vens.jpg', 'Les fournées ont lieu sur 2 jours (vendredi après-midi à samedi). Une fête est organisée par une association du village lors de la vente de pains. Les pains sont souvent réservés à l\'avance (environ 300 pains + 300 cressins). La cuite a lieu deux fois par an, à Noël et à la fête patronale du 15 juin (St-Bernard).', '', '')">Lire la suite</span></p>
+				  </div>
+
+				  <div class="image-bloc">
+					<p class="image-titre">Levron</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 4"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Des cuites exceptionnelles sont réalisées lors d\'événements spéciaux, tels que la Fête de chant du Bas-Valais. La capacité du four est de 50 pains (ou 60 cressins). Des cuites sont réalisées quatre fois par an, une cuite par saison (St-Jean, Noël, et deux autres dates variables) Si les pains et les cressins ne sont pas vendus en fin de journée, alors la laitrie d\'Etiez les vend pour eux.')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Des cuites exceptionnelles sont réalisées lors d'événements spéciaux. La capacité du four est de 50 pains. Des cuites... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Des cuites exceptionnelles sont réalisées lors d\'évènnments spéciaux, tels que la Fête de chant du Bas-Valais. La capacité du four est de 50 pains (ou 60 cressins). Des cuites sont réalisées quatre fois par années, une cuite par saison (St-Jean, Noël, et deux autres dates variables) Si les pains et les cressins ne sont pas vendus en fin de journée, alors la laitrie d\'Etiez les vend pour eux.')">Lire la suite</span></p>  </div>
+				 
+					<div class="image-bloc">
+					<p class="image-titre">Cotterg</p>
+					<img loading="lazy" src="images/fours/aucune_image_.png" alt="Image 5"
+						 onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Le four a une capacité de 75 pains. Ces derniers sont pétris à la main. Le pain est distribué...', '', '')">
+					<p class="credit-image">Crédit photo : Prénom Nom</p>
+					<p class="texte-preview">Le four a une capacité de 75 pains. Ces derniers sont pétris à la main. Le pain est distribué... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Le four a une capacité de 75 pains. Ces derniers sont pétris à la main. Le pain est distribué, et certaines personnes offrent le prix de la farine en échange.', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Versegères</p>
+					<img loading="lazy" src="images/fours/fap_versergeres.png" alt="Image 6"
+						 onclick="ouvrirPopup('images/fours/fap_versergeres.png', 'Chaque famille vient à tour de rôle et est responsable d\'entretenir le feu. Chaque famille passe commande...', '', '')">
+					<p class="credit-image">Crédit photo : Edith Bruchez </p>
+					<p class="texte-preview">Chaque famille vient à tour de rôle et est responsable d'entretenir le feu. Chaque famille passe commande... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Chaque famille vient à tour de rôle, et est responsable d\'entretenir le feu durant sa fournée. Une personne par famille aide pour nettoyage en fin de fournées. Chaque famille passe commande à la vice-présidente pour la quantité de farine ainsi que de cressins. Le four a une capacité 100 pains. Les cuites ont lieu en janvier, à Pâques, et en octobre. ', '', '')">Lire la suite</span></p>
+				  </div>
+
+				  <div class="image-bloc">
+					<p class="image-titre">Lourtier</p>
+					<img loading="lazy" src="images/fours/lourtier.JPG" alt="Image 7"
+						 onclick="ouvrirPopup('images/fours/lourtier.JPG', 'La pâte est préparée dans l\'ancienne école. La recette de pain vient de Vollèges. La capacité du four...', '', '')">
+					<p class="credit-image">Crédit photo : Robin Moulin</p>
+					<p class="texte-preview">La pâte est préparée dans l'ancienne école. La recette de pain vient de Vollèges. La capacité du four... <span class="lire-suite" onclick="ouvrirPopup('images/fours/lourtier.JPG', 'La pâte est préparée dans ancienne école (sale bricolage mise à disposition par commune). La recette de pain vient de Vollèges. La capacité du four est de 100 pains.Les fournée sont lieu deux fois par année (St-Georges et automne). À ce moment, la Jeunesse de Lourtier organise un bar et raclette lors de la fournée. Les gens viennent acheter leurs pain à partir 11h-12h.', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">La Crettaz</p>
+					<img loading="lazy" src="images/fours/fap_lacrettaz.jpg" alt="Image 8"
+						 onclick="ouvrirPopup('images/fours/fap_lacrettaz.jpg', 'Les pains cuits sont distribués gratuitement. Il y a parfois une cuite de polenta au four. Une fois par...', '', '')">
+					<p class="credit-image">Crédit photo : Sasha Gex-Collet</p>
+					<p class="texte-preview">Les pains cuits sont distribués gratuitement. Il y a parfois une cuite de polenta au four. Une fois par... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_lacrettaz.jpg', 'Les pains cuits sont distribués gratuitement, et il y a parfois une cuite de polenta au four. Une fois par an, les écoles viennent faire une journée de pizza ou de pain. Le pain est pétri à la main quatre fois par an (Immaculé Conception, St-Joseph, Ascension, Fête du Village).', '', '')">Lire la suite</span></p>
+				  </div>
+				  <div class="image-bloc">
+					<p class="image-titre">Chemin-Dessus</p>
+					<img loading="lazy" src="images/fours/chemindessus.jpeg" alt="Image"
+						 onclick="ouvrirPopup('images/fours/chemindessus.jpeg', 'La pâte est préparée dans un carnotzet (qui appartient aussi au consortage). La cuite a lieu deux fois par années, lors de la fête patronale d\'août et au nouvel an. Le four est également loué à une boulangère.')">
+					<p class="credit-image">Crédit photo : Mathieu Gaillard </p>
+					<p class="texte-preview">La pâte est préparée dans un carnotzet. La cuite a lieu deux fois par années, lors de la fête... <span class="lire-suite" onclick="ouvrirPopup('images/fours/chemindessus.jpeg', 'La pâte est préparée dans un carnotzet (qui appartient aussi au consortage). La cuite a lieu deux fois par années, lors de la fête patronale d\'août et au nouvel an. Le four est également loué à une boulangère.')">Lire la suite</span></p>
+				  </div>
+				</div>
+			</div>				
+		</div>
+	</div>
 </section>
-
-      <!-- SECTION 4 -->
-
-
-  <div class="section" id="section4">
-    <h2>Bagnes</h2>
-  </div>
-
-  <!-- GALERIE 9 IMAGES -->
-  <div class="gallery">
-
-  <div class="image-bloc">
-    <p class="image-titre">Vollèges</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 1"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-         <p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Sarreyer</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 2"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont effectués en fonction des commandes, faites au préalables par les villageois (5.- pain / 8.- cressin.) Le four a une capacité de 30 pains. Les pizzas sont cuites tous les derniers vendredis du mois. La fournée des pains a lieu à Pâques, à l\'Ascension (jour du Moulin), à la St-André et le week-end avant Noël (marché villageois).', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Les pains sont effectués en fonction des commandes, faites au préalables par les... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont effectués en fonction des commandes, faites au préalables par les villageois (5.- pain / 8.- cressin.) Le four a une capacité de 30 pains. Les pizzas sont cuites tous les derniers vendredis du mois. La fournée des pains a lieu à Pâques, à l\'Ascension (jour du Moulin), à la St-André et le week-end avant Noël (marché villageois).', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Vens</p>
-    <img src="images/fours/vens.jpg" alt="Image 3"
-         onclick="ouvrirPopup('images/fours/vens.jpg', 'Les fournées ont lieu sur 2 jours. Une fête est organisée lors de la vente de pains réservés à l\'avance (environ 300 pains + 300 cressins). La cuite a lieu deux fois par années, à Noël et à la fête patronale du 15 juin (St-Bernard).', '', '')">
-    <p class="credit-image">Crédit photo : Sasha Gex-Collet</p>
-    <p class="texte-preview">Les fournées ont lieu sur 2 jours. Une fête est organisée lors de la vente de pains réservés à l'avance... <span class="lire-suite" onclick="ouvrirPopup('images/fours/vens.jpg', 'Les fournées ont lieu sur 2 jours (vendredi après-midi à samedi). Une fête est organisée par une association du village lors de la vente de pains. Les pains sont souvent réservés à l\'avance (environ 300 pains + 300 cressins). La cuite a lieu deux fois par an, à Noël et à la fête patronale du 15 juin (St-Bernard).', '', '')">Lire la suite</span></p>
-  </div>
-
-  <div class="image-bloc">
-    <p class="image-titre">Levron</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 4"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Des cuites exceptionnelles sont réalisées lors d\'événements spéciaux, tels que la Fête de chant du Bas-Valais. La capacité du four est de 50 pains (ou 60 cressins). Des cuites sont réalisées quatre fois par an, une cuite par saison (St-Jean, Noël, et deux autres dates variables) Si les pains et les cressins ne sont pas vendus en fin de journée, alors la laitrie d\'Etiez les vend pour eux.')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Des cuites exceptionnelles sont réalisées lors d'événements spéciaux. La capacité du four est de 50 pains. Des cuites... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Des cuites exceptionnelles sont réalisées lors d\'évènnments spéciaux, tels que la Fête de chant du Bas-Valais. La capacité du four est de 50 pains (ou 60 cressins). Des cuites sont réalisées quatre fois par années, une cuite par saison (St-Jean, Noël, et deux autres dates variables) Si les pains et les cressins ne sont pas vendus en fin de journée, alors la laitrie d\'Etiez les vend pour eux.')">Lire la suite</span></p>  </div>
- 
-    <div class="image-bloc">
-    <p class="image-titre">Cotterg</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 5"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Le four a une capacité de 75 pains. Ces derniers sont pétris à la main. Le pain est distribué...', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Le four a une capacité de 75 pains. Ces derniers sont pétris à la main. Le pain est distribué... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Le four a une capacité de 75 pains. Ces derniers sont pétris à la main. Le pain est distribué, et certaines personnes offrent le prix de la farine en échange.', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Versegères</p>
-    <img src="images/fours/fap_versergeres.png" alt="Image 6"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Chaque famille vient à tour de rôle et est responsable d\'entretenir le feu. Chaque famille passe commande...', '', '')">
-    <p class="credit-image">Crédit photo : Edith Bruchez </p>
-    <p class="texte-preview">Chaque famille vient à tour de rôle et est responsable d'entretenir le feu. Chaque famille passe commande... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Chaque famille vient à tour de rôle, et est responsable d\'entretenir le feu durant sa fournée. Une personne par famille aide pour nettoyage en fin de fournées. Chaque famille passe commande à la vice-présidente pour la quantité de farine ainsi que de cressins. Le four a une capacité 100 pains. Les cuites ont lieu en janvier, à Pâques, et en octobre. ', '', '')">Lire la suite</span></p>
-  </div>
-
-  <div class="image-bloc">
-    <p class="image-titre">Lourtier</p>
-    <img src="images/fours/lourtier.JPG" alt="Image 7"
-         onclick="ouvrirPopup('images/fours/lourtier.JPG', 'La pâte est préparée dans l\'ancienne école. La recette de pain vient de Vollèges. La capacité du four...', '', '')">
-    <p class="credit-image">Crédit photo : Robin Moulin</p>
-    <p class="texte-preview">La pâte est préparée dans l'ancienne école. La recette de pain vient de Vollèges. La capacité du four... <span class="lire-suite" onclick="ouvrirPopup('images/fours/lourtier.JPG', 'La pâte est préparée dans ancienne école (sale bricolage mise à disposition par commune). La recette de pain vient de Vollèges. La capacité du four est de 100 pains.Les fournée sont lieu deux fois par année (St-Georges et automne). À ce moment, la Jeunesse de Lourtier organise un bar et raclette lors de la fournée. Les gens viennent acheter leurs pain à partir 11h-12h.', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">La Crettaz</p>
-    <img src="images/fours/fap_lacrettaz.jpg" alt="Image 8"
-         onclick="ouvrirPopup('images/fours/fap_lacrettaz.jpg', 'Les pains cuits sont distribués gratuitement. Il y a parfois une cuite de polenta au four. Une fois par...', '', '')">
-    <p class="credit-image">Crédit photo : Sasha Gex-Collet</p>
-    <p class="texte-preview">Les pains cuits sont distribués gratuitement. Il y a parfois une cuite de polenta au four. Une fois par... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_lacrettaz.jpg', 'Les pains cuits sont distribués gratuitement, et il y a parfois une cuite de polenta au four. Une fois par an, les écoles viennent faire une journée de pizza ou de pain. Le pain est pétri à la main quatre fois par an (Immaculé Conception, St-Joseph, Ascension, Fête du Village).', '', '')">Lire la suite</span></p>
-  </div>
-  <div class="image-bloc">
-    <p class="image-titre">Chemin-Dessus</p>
-    <img src="images/fours/chemindessus.jpeg" alt="Image"
-         onclick="ouvrirPopup('images/fours/chemindessus.jpeg', 'La pâte est préparée dans un carnotzet (qui appartient aussi au consortage). La cuite a lieu deux fois par années, lors de la fête patronale d\'août et au nouvel an. Le four est également loué à une boulangère.')">
-    <p class="credit-image">Crédit photo : Mathieu Gaillard </p>
-    <p class="texte-preview">La pâte est préparée dans un carnotzet. La cuite a lieu deux fois par années, lors de la fête... <span class="lire-suite" onclick="ouvrirPopup('images/fours/chemindessus.jpeg', 'La pâte est préparée dans un carnotzet (qui appartient aussi au consortage). La cuite a lieu deux fois par années, lors de la fête patronale d\'août et au nouvel an. Le four est également loué à une boulangère.')">Lire la suite</span></p>
-  </div>
-  </div>
-
-</div>
-</section>
- 
-<section id="trient">
-  <!-- contenu de Trient -->
-    <!-- SECTION 5 -->
-
-  <div class="section" id="section5">
-    <h2>Trient</h2>
-  </div>
-
-<!-- GALERIE 2 COLONNES -->
-  <div class="gallery-2col">
-  <div class="image-bloc">
-    <p class="image-titre">Jeurs</p>
-    <img src="images/fours/fap_trient_jeurs.jpg" alt="Image 1"
-         onclick="ouvrirPopup('images/fours/fap_trient_jeurs.jpg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée à lieu lors de la fête patronale du 1er weekend d\'août.')">
-    <p class="credit-image">Crédit photo : Daniela Oldenburg</p>
-         <p class="texte-preview">Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Le four est allumé... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_trient_jeurs.jpg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée a lieu lors de la fête patronale du 1er weekend d\'août.')">Lire la suite</span></p>
-  </div>
-
-  <div class="image-bloc">
-    <p class="image-titre">Village</p>
-    <img src="images/fours/trient.jpeg" alt="Image 2"
-         onclick="ouvrirPopup('images/fours/trient.jpeg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée à lieu lors de la fête patronale du 1er weekend d\'août.')">
-    <p class="credit-image">Crédit photo : Daniela Oldenburg</p>
-         <p class="texte-preview">Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Le four est allumé... <span class="lire-suite" onclick="ouvrirPopup('images/fours/trient.jpeg', 'Le boulanger de Trient prépare les pains (environ 70), vendus 5.- pièce. Il y a une capacité de production de 130 pains, mais ils ont baissé la production. Le four est allumé le dimanche et chauffé doucement pour faire le pain le samedi suivant. La fournée a lieu lors de la fête patronale du 1er weekend d\'août.')">Lire la suite</span></p>
-  </div>
-
-</div>
-</section>
-
-<section id="finhaut">
-  <!-- contenu de Finhaut -->
-
-    <!-- SECTION 6 -->
-  <div class="section" id="section6">
-    <h2>Finhaut</h2>
-  </div>
-<!-- GALERIE 1 IMAGES -->
-  <div class="gallery-1">
-  <div class="image-bloc">
-    <p class="image-titre">Finhaut</p>
-    <img src="images/fours/aucune_image_.png" alt="Image"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont préparés et précuits par un boulanger, puis finis et vendus au four à pain. Des pizzas sont préparées et vendues le midi (14-18.-).Au total, 180 pains et une centaine de pizzas par par le four banal lors de la cuite!', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Les pains sont préparés et précuits par un boulanger, puis finis et vendus au four à pain. Des... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont préparés et précuits par un boulanger, puis finis et vendus au four à pain. Des pizzas sont préparées et vendues le midi (14-18.-).Au total, 180 pains et une centaine de pizzas par le four banal lors de la cuite !', '', '')">Lire la suite</span></p>
-  </div>
-</div>
-</section>
-
-<section id="sembrancher">
-  <!-- contenu de Sembrancher -->
-  <!-- SECTION 8 -->
-  <div class="section" id="section8">
-    <h2>Sembrancher</h2>
-  </div>
-<!-- GALERIE 1 IMAGES -->
-  <div class="gallery-1">
-  <div class="image-bloc">
-    <p class="image-titre">La Garde</p>
-    <img src="images/fours/aucune_image_.png" alt="Image"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont faits selon les commandes. Ensutie, un repas est cuit au four pour tous les membres. Les cuites ont lieu à Noël et à Pâques.', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Les pains sont faits selon les commandes. Ensuite, un repas est cuit au four pour tous les... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Les pains sont faits selon les commandes. Ensuite, un repas est cuit au four pour tous les membres. Les cuites ont lieu à Noël et à Pâques.', '', '')">Lire la suite</span></p>
-  </div>
-</div>
-</section>
-
-<section id="liddes">
-  <!-- contenu d'Orsières -->
-    <!-- SECTION 9 -->
-  <div class="section" id="section9">
-    <h2>Liddes</h2>
-  </div>
-<!-- GALERIE 1 IMAGES -->
- <div class="gallery-2col">
-  <div class="image-bloc">
-    <p class="image-titre">La Chenoz</p>
-    <img src="images/fours/aucune_image_.png" alt="Image 1"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-    <p class="texte-preview">Aucune info pour le moment <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Aucune info pour le moment', '', '')">Lire la suite</span></p>
-  </div>
-
-  <div class="image-bloc">
-    <p class="image-titre">Chandonne</p>
-    <img src="images/fours/fap_chandonne_liddes.jpeg" alt="Image 2"
-         onclick="ouvrirPopup('images/fours/fap_chandonne_liddes.jpeg', 'Chaque famille fait sa fournée (jusqu\'à 120 pains). Deux fournées sont effectuées pour la vente en août (fête du village). De plus, une fournée a lieu a la fin avril et fin décembre.')">
-    <p class="credit-image">Crédit photo : Hervé Darbellay</p>
-    <p class="texte-preview">Chaque famille fait sa fournée (jusqu'à 120 pains). Deux fournées sont effectuées pour la vente... <span class="lire-suite" onclick="ouvrirPopup('images/fours/fap_chandonne_liddes.jpeg', 'Chaque famille fait sa fournée (jusqu\'\u00e0 120 pains). Deux fournées sont effectuées pour la vente en août (fête du village). De plus, une fournée a lieu a la fin avril et fin décembre.')">Lire la suite</span></p>  </div>
-
-</div>
-</section>
-
-<section id="salvan">
-  <!-- contenu d'Orsières -->
-    <!-- SECTION 10 -->
-  <div class="section" id="section10">
-    <h2>Salvan</h2>
-  </div>
-<!-- GALERIE 2 COLONNES -->
-  <div class="gallery-2col">
-  <div class="image-bloc">
-    <p class="image-titre">Tretien</p>
-    <img src="images/fours/tretien.jpg" alt="Image 1"
-         onclick="ouvrirPopup('images/fours/tretien.jpg', 'Les pains sont cuits une fois par année. La pâte est préparée dans une maison près du four, cela change à chaque fournée. La journée de cuite se déroule une fois par année. Les pains sont enfournés le samedi à 11h, puis sortis vers 12h. Des pizzas cuisent ensuite afin d\'utiliser toute la chaleur du four. Enfin, des petites patisseries sont également cuites. En soirée, une raclette a lieu à l\'école. Le dimanche, une messe suivie de la mise en drapeau a lieu. Le week-end de festivité se termine par un repas à l\'école.')">    
-    <p class="credit-image">Crédit photo : Alexia Rousseau</p>
-         <p class="texte-preview">Les pains sont cuits une fois par année. La pâte est préparée dans une maison près du four... <span class="lire-suite" onclick="ouvrirPopup('images/fours/tretien.jpg', 'Les pains sont cuits une fois par année. La pâte est préparée dans une maison près du four, cela change à chaque fournée. La journée de cuite se déroule une fois par année. Les pains sont enfurnés le samedi à 11h, puis sorti vers 12h. Des pizzas cuisent ensuite afin d\'utiliser toute la chaleur du four. Enfin, des petites patisseries sont également cuite. En soirée, une raclette à lieu à l\'\u00e9cole. Le dimanche, une messe suivi de la mise en drapeau a lieu. Le week end de festivité se termine par un repas à l\'\u00e9cole.')">Lire la suite</span></p>  </div>
-
-  <div class="image-bloc">
-    <p class="image-titre">Les Marécottes</p>
-    <img src="images/fours/marecottes.jpg" alt="Image 2"
-         onclick="ouvrirPopup('images/fours/marecottes.jpg', 'Les pains sont cuits une fois par année (parfois d\'autres dates sont ajoutées lors d\'occasion spéciales). Une fournée a lieu le vendredi soir et deux le samedi. Les pains sont faits et façonnés par la boulangerie Tramway à Martigny. Environ 280 pains sont produits, puis vendus (6frs) lors d\'une fête, avec des boissons également vendues. Des pizzas sont cuites après afin d\'utiliser la fin de la chaleur du four.')">
-    <p class="credit-image">Crédit photo : Alexia Rousseau</p>
-         <p class="texte-preview">Les pains sont cuits une fois par année. Une fournée a lieu le vendredi soir et deux le samedi... <span class="lire-suite" onclick="ouvrirPopup('images/fours/marecottes.jpg', 'Les pains sont cuits une fois par année (parfois d\'autres dates sont ajoutées lors d\'occasion spéciales). Une fournée a lieu le vendredi soir et deux le samedi. Les pains sont faits et façonnés par la boulangerie Tramway à Martigny. Environ 280 pains sont produits, puis vendus (6frs) lors d\'une fête, avec des boissons également vendus. Des pizzas sont cuites après afin d\'utiliser la fin de la chaleur du four.')">Lire la suite</span></p>
-  </div>
-  </section>
-
-</div>
-
-<section id="bourg-saint-pierre">
-  <!-- contenu d'Orsières -->
-    <!-- SECTION 11 -->
-  <div class="section" id="section11">
-    <h2>Bourg Saint-Pierre</h2>
-  </div>
-<!-- GALERIE 2 COLONNES -->
-  <div class="gallery-1">
-  <div class="image-bloc">
-    <p class="image-titre">Bourg Saint-Pierre</p>
-    <img src="images/fours/aucune_image_.png" alt="Image"
-         onclick="ouvrirPopup('images/fours/aucune_image_.png', ' Le four a été remis en état en 2012 à l\'occasion de l\'exposition temporaire &quot;Pain de la terre, pain du ciel&quot;. Il existe un livre que l\'on trouve à l\'Hospice et qui présente cette exposition. Le four a été mis hors service en été 2025 lors de la restauration de la toiture du bâtiment St-Louis, en raison de la trop grande proximité avec une auberge, un musée et des chiens (3 entités dans un espace réduit) avec le four - et les soucis incendie qui vont avec - situé presque au fond des escaliers de secours.', '', '')">
-    <p class="credit-image">Crédit photo : Prénom Nom</p>
-         <p class="texte-preview">Le four a été remis en état en 2012 à l'occasion de l'exposition temporaire... <span class="lire-suite" onclick="ouvrirPopup('images/fours/aucune_image_.png', 'Le four a été remis en état en 2012 à l\'occasion de l\'exposition temporaire &quot;Pain de la terre, pain du ciel&quot;. Il existe un livre que l\'on trouve à l\'Hospice et qui présente cette exposition. Le four a été mis hors service en été 2025 lors de la restauration de la toiture du bâtiment St-Louis, en raison de la trop grande proximité avec une auberge, un musée et des chiens (3 entités dans un espace réduit) avec le four - et les soucis incendie qui vont avec - situé presque au fond des escaliers de secours.', '', '')">Lire la suite</span></p>
-  </div>
-</div>
-  </section>
 
   <!-- POP-UP -->
   <div class="overlay" id="overlay" onclick="fermerPopup(event)">
     <div class="popup">
       <span class="close" onclick="fermerPopup()">✕</span>
-      <img id="popup-img" src="" alt="">
+      <img loading="lazy" id="popup-img" src="" alt="">
       <p id="popup-credit" class="credit-image" hidden></p>
       <div id="popup-contenu"></div>
     </div>
@@ -983,148 +614,175 @@
   <!-- LIGHTBOX POUR LES IMAGES AGRANDIES -->
   <div class="lightbox" id="lightbox" onclick="fermerLightbox(event)">
     <span class="lightbox-close" onclick="fermerLightbox()">✕</span>
-    <img id="lightbox-img" src="" alt="" class="lightbox-img">
+    <img loading="lazy" id="lightbox-img" src="" alt="" class="lightbox-img">
   </div>
 
-  <script>
-    let creditPhotoCourante = '';
+<script>
+  let creditPhotoCourante = '';
+  let titreFourCourant = '';
 
-    document.addEventListener('click', event => {
-      const blocImage = event.target.closest('.image-bloc');
-      creditPhotoCourante = blocImage?.querySelector('.credit-image')?.textContent.trim() || '';
-    }, true);
+  // Capture automatiquement le crédit photo et le titre de la carte cliquée
+  document.addEventListener('click', event => {
+    const blocImage = event.target.closest('.image-bloc');
+    if (blocImage) {
+      creditPhotoCourante = blocImage.querySelector('.credit-image')?.textContent.trim() || '';
+      titreFourCourant = blocImage.querySelector('.image-titre')?.textContent.trim() || '';
+    }
+  }, true);
 
-    function ouvrirPopup(src, pratiques, evolution, evolutionImg) {
-      document.getElementById('popup-img').src = src;
-      const popupCredit = document.getElementById('popup-credit');
-      popupCredit.textContent = creditPhotoCourante;
-      popupCredit.hidden = !creditPhotoCourante;
-      
-      let contenuHTML = '';
-      
-      // Section Pratiques actuelles
-      if (pratiques) {
-        contenuHTML += `
-          <div class="popup-section">
-            <div class="popup-subtitle">Pratiques actuelles</div>
-            <div class="popup-content">${pratiques}</div>
-          </div>
-        `;
-      }
-      
-      // Section Évolution
+  function ouvrirPopup(src, pratiques, evolution, evolutionImg) {
+    const modal = document.getElementById('four-modal');
+    document.getElementById('popup-img').src = src;
+
+    // Crédit photo
+    const popupCredit = document.getElementById('popup-credit');
+    popupCredit.textContent = creditPhotoCourante;
+    popupCredit.style.display = creditPhotoCourante ? 'block' : 'none';
+
+    // Titre du four
+    const modalTitle = document.getElementById('modal-title');
+    modalTitle.textContent = titreFourCourant;
+    modalTitle.style.display = titreFourCourant ? 'block' : 'none';
+
+    let contenuHTML = '';
+
+    // Section Pratiques actuelles
+    if (pratiques) {
       contenuHTML += `
-        <div class="popup-section">
-          <div class="popup-subtitle">Évolution</div>
-          <div class="popup-content">${evolution || ''}</div>
+        <div class="modal-section">
+          <div class="modal-subtitle">Pratiques actuelles</div>
+          <div class="modal-content">${pratiques}</div>
+        </div>
       `;
-      if (evolutionImg) {
-        contenuHTML += `<img src="${evolutionImg}" alt="Évolution" class="popup-evolution-img">`;
+    }
+
+    // Section Évolution (affichée uniquement s'il y a du texte ou une frise)
+    if (evolution || evolutionImg) {
+      contenuHTML += `
+        <div class="modal-section">
+          <div class="modal-subtitle">Évolution</div>
+          ${evolution ? `<div class="modal-content">${evolution}</div>` : ''}
+          ${evolutionImg ? `<img loading="lazy" src="${evolutionImg}" alt="Évolution" class="popup-evolution-img" title="Cliquer pour agrandir">` : ''}
+        </div>
+      `;
+    }
+
+    document.getElementById('popup-contenu').innerHTML = contenuHTML;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.querySelector('.four-modal-scroll').scrollTop = 0;
+
+    setTimeout(ajouterEcouteursBoutonsImages, 0);
+  }
+
+  function fermerPopup() {
+    const modal = document.getElementById('four-modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  function ajouterEcouteursBoutonsImages() {
+    const popupImg = document.getElementById('popup-img');
+    if (popupImg) {
+      popupImg.onclick = function(e) {
+        e.stopPropagation();
+        ouvrirLightbox(this.src);
+      };
+    }
+
+    document.querySelectorAll('.popup-evolution-img').forEach(img => {
+      img.onclick = function(e) {
+        e.stopPropagation();
+        ouvrirLightbox(this.src);
+      };
+    });
+  }
+
+  function ouvrirLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+
+  function fermerLightbox(event) {
+    if (!event || event.target === document.getElementById('lightbox')) {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  }
+
+  // Fermeture avec Échap (ferme la Lightbox d'abord si elle est ouverte, sinon la popup)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+      } else {
+        fermerPopup();
       }
-      contenuHTML += `</div>`;
-      
-      document.getElementById('popup-contenu').innerHTML = contenuHTML;
-      document.getElementById('overlay').classList.add('active');
-      const popup = document.querySelector('.popup');
-      popup.scrollTop = 0;
-      
-      // Ajouter les event listeners pour les images cliquables
-      setTimeout(() => {
-        ajouterEcouteursBoutonsImages();
-      }, 0);
     }
+  });
 
-    function ajouterEcouteursBoutonsImages() {
-      // Image principale du pop-up
-      const popupImg = document.getElementById('popup-img');
-      if (popupImg) {
-        popupImg.onclick = function(e) {
-          e.stopPropagation();
-          ouvrirLightbox(this.src);
-        };
+  // Tronque le texte de prévisualisation avant le lien "Lire la suite"
+  function truncateTextBeforeLireSuite(limit = 50) {
+    document.querySelectorAll('.texte-preview').forEach(el => {
+      const lire = el.querySelector('.lire-suite');
+      if (!lire) return;
+      let textBefore = '';
+      for (const node of Array.from(el.childNodes)) {
+        if (node === lire) break;
+        textBefore += node.textContent;
       }
-      
-      // Images d'évolution
-      const evolutionImgs = document.querySelectorAll('.popup-evolution-img');
-      evolutionImgs.forEach(img => {
-        img.onclick = function(e) {
-          e.stopPropagation();
-          ouvrirLightbox(this.src);
-        };
-      });
-    }
+      const trimmed = textBefore.replace(/\s+/g, ' ').trim();
+      if (!trimmed) return;
+      const newText = trimmed.length > limit ? trimmed.slice(0, limit).trim() + '... ' : trimmed + ' ';
+      while (el.firstChild && el.firstChild !== lire) el.removeChild(el.firstChild);
+      el.insertBefore(document.createTextNode(newText), lire);
+    });
+  }
 
-    function ouvrirLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('active');
-    }
+  truncateTextBeforeLireSuite(50);
 
-    function fermerLightbox(event) {
-      if (!event || event.target === document.getElementById('lightbox')) {
-        document.getElementById('lightbox').classList.remove('active');
-      }
-    }
-
-    function fermerPopup(event) {
-      if (!event || event.target === document.getElementById('overlay')) {
-        document.getElementById('overlay').classList.remove('active');
-      }
-    }
-    
-    // Tronque le texte de prévisualisation avant le lien "Lire la suite"
-    function truncateTextBeforeLireSuite(limit = 50) {
-      const previews = document.querySelectorAll('.texte-preview');
-      previews.forEach(el => {
-        const lire = el.querySelector('.lire-suite');
-        if (!lire) return;
-        // Récupère tout le texte avant le span .lire-suite
-        let textBefore = '';
-        for (const node of Array.from(el.childNodes)) {
-          if (node === lire) break;
-          if (node.nodeType === Node.TEXT_NODE) textBefore += node.textContent;
-          else if (node.nodeType === Node.ELEMENT_NODE) textBefore += node.textContent;
-        }
-        const trimmed = textBefore.replace(/\s+/g, ' ').trim();
-        if (!trimmed) return;
-        let newText = trimmed;
-        if (trimmed.length > limit) {
-          newText = trimmed.slice(0, limit).trim() + '... ';
-        } else {
-          newText = trimmed + ' ';
-        }
-        // Supprime les noeuds avant le span puis insère le texte tronqué
-        while (el.firstChild && el.firstChild !== lire) el.removeChild(el.firstChild);
-        el.insertBefore(document.createTextNode(newText), lire);
-      });
-    }
-
-    // Appliquer immédiatement (le script est en bas de la page)
-    truncateTextBeforeLireSuite(50);
-
-    // Apparaît seulement après avoir scrollé 300px
-window.addEventListener('scroll', () => {
-  const btn = document.getElementById('retour-haut');
-  btn.classList.toggle('visible', window.scrollY > 300);
-});
-
-  </script>
+  // Bouton Retour en haut
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('retour-haut');
+    if (btn) btn.classList.toggle('visible', window.scrollY > 300);
+  });
+</script>
 
 
   <button id="retour-haut" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑ Retour en haut</button>
 
-<footer style="
-  background-color: #DCC4A4;
-  text-align: center;
-  padding: 20px 30px;
-  font-family: Georgia, serif;
-  font-size: 0.9em;
-  color: #444;
-  margin-top: 60px;
-">
-  © 2026 — Projet réalisé par <strong>Alexia Rousseau</strong> · Tous droits réservés
+<footer>
+  <img loading="lazy" src="logos/UNIL-LOGOTYPE-WHITE-CMYK.png" alt="Université de Lausanne" id="unil-logo">
+  <div>Copyright© MADS 2026 </div>
 </footer>
 
+<div id="four-modal" class="four-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="four-modal-overlay" onclick="fermerPopup()"></div>
+  
+  <div class="four-modal-panel">
+    <button type="button" class="four-modal-close" onclick="fermerPopup()" aria-label="Fermer">✕</button>
+    
+    <div class="four-modal-scroll">
+      <!-- Image principale du four -->
+      <div class="four-modal-img-box">
+        <img id="modal-img" src="" alt="Photographie du four banal">
+      </div>
 
+      <!-- Contenu texte -->
+      <div class="four-modal-body">
+        <h3 id="modal-title" class="four-modal-title"></h3>
+        <p id="modal-text" class="four-modal-text"></p>
 
+        <!-- Image de la frise chronologique (affichée uniquement si présente) -->
+        <div id="modal-frise-box" class="four-modal-frise" style="display: none;">
+          <span class="frise-label">Chronologie &amp; historique</span>
+          <img id="modal-frise" src="" alt="Frise chronologique du four">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
 </body>
 </html>

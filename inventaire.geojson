@@ -1,0 +1,581 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.966455,
+          46.059167
+        ]
+      },
+      "properties": {
+        "nom": "Jeurs",
+        "commune": "Trient",
+        "statut": "Actif",
+        "farine": "Seigle",
+        "cereales": "Non",
+        "moulin": "Moulin de Salvan",
+        "produits": "",
+        "dates_fournees": "1x/an (fête patronale le 1er weekend d'août)",
+        "gouvernance": "Association",
+        "releve": "Incertaine",
+        "lien_web": "",
+        "freq_bucket": "1x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.996122,
+          46.054487
+        ]
+      },
+      "properties": {
+        "nom": "Village",
+        "commune": "Trient",
+        "statut": "Actif",
+        "farine": "Seigle, froment",
+        "cereales": "Non",
+        "moulin": "Moulin de Salvan",
+        "produits": "boules de Berlin, pains à la vanille, tarte aux pommes, pizzas (pas pour la vente)",
+        "dates_fournees": "1x/an (fête patronale le 1er weekend d'août)",
+        "gouvernance": "Commune",
+        "releve": "Incertaine",
+        "lien_web": "",
+        "freq_bucket": "1x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.977133,
+          46.082728
+        ]
+      },
+      "properties": {
+        "nom": "Finhaut",
+        "commune": "Finhaut",
+        "statut": "Actif",
+        "farine": "Seigle, blanche",
+        "cereales": "Non",
+        "moulin": "Pas de moulin identifié",
+        "produits": "Parfois des grand-mères font cuire des tartes après la fournée (pas géré par le four)",
+        "dates_fournees": "1x/an (15 août)",
+        "gouvernance": "Société de jeunesse",
+        "releve": "Assurée — jeunesse très engagée",
+        "lien_web": "https://www.instagram.com/jeunessedefinhaut/",
+        "freq_bucket": "1x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.249461,
+          46.063962
+        ]
+      },
+      "properties": {
+        "nom": "Sarreyer",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Seigle, froment",
+        "cereales": "Oui",
+        "moulin": "Moulin de Sarreyer",
+        "produits": "cressin",
+        "dates_fournees": "Pizza tous les derniers vendredis du mois, fournée à Pâques, Ascension (jour du Moulin), St-André, week-end avant Noël (marché villageois)",
+        "gouvernance": "Association",
+        "releve": "Assurée",
+        "lien_web": "https://www.sarreyer.ch/four-moulin.php",
+        "freq_bucket": "Régulier (mensuel+)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.126203,
+          46.088667
+        ]
+      },
+      "properties": {
+        "nom": "Vens",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Seigle",
+        "cereales": "Non",
+        "moulin": "Moulin de Riddes",
+        "produits": "cressin (raisins+épices)",
+        "dates_fournees": "2x/an, Noël et fête patronale 15 juin (St-Bernard),",
+        "gouvernance": "Association",
+        "releve": "Assurée — comité très jeune",
+        "lien_web": "",
+        "freq_bucket": "2x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.162485,
+          46.098802
+        ]
+      },
+      "properties": {
+        "nom": "Levron",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Industrielle",
+        "cereales": "Non",
+        "moulin": "Pas de moulin identifié",
+        "produits": "cressin",
+        "dates_fournees": "4x/an : 1/saison (St-Jean, Noël. Les 2 autres ne sont pas fixes)",
+        "gouvernance": "Société",
+        "releve": "Assurée",
+        "lien_web": "",
+        "freq_bucket": "3x/an ou plus"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.096608,
+          46.089531
+        ]
+      },
+      "properties": {
+        "nom": "Chemin-Dessus",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Mi-seigle, mi-blé",
+        "cereales": "Non",
+        "moulin": "Moulin des Barges",
+        "produits": "cressin",
+        "dates_fournees": "2x/an (fête patonale en août et à nouvel an). Le four est également loué à une boulangère qui fait du pain 1x/semaine.",
+        "gouvernance": "Consortage",
+        "releve": "Assurée — env. 100 membres du consortage",
+        "lien_web": "",
+        "freq_bucket": "1x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.210556,
+          46.08525
+        ]
+      },
+      "properties": {
+        "nom": "Cotterg",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Industrielle",
+        "cereales": "Non",
+        "moulin": "Pas de moulin identifié",
+        "produits": "cressin",
+        "dates_fournees": "Aléatoire",
+        "gouvernance": "Privé",
+        "releve": "",
+        "lien_web": "",
+        "freq_bucket": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.236188,
+          46.064712
+        ]
+      },
+      "properties": {
+        "nom": "Versegères",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Industrielle",
+        "cereales": "Non",
+        "moulin": "Pas de moulin identifié",
+        "produits": "cressin",
+        "dates_fournees": "3x/an (janvier, Pâques, octobre",
+        "gouvernance": "Association",
+        "releve": "Assurée — familles avec jeunes enfants",
+        "lien_web": "",
+        "freq_bucket": "3x/an ou plus"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.26344,
+          46.053696
+        ]
+      },
+      "properties": {
+        "nom": "Lourtier",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Industrielle",
+        "cereales": "Non",
+        "moulin": "Pas de moulin identifié",
+        "produits": "",
+        "dates_fournees": "2x/an (St-Georges et automne).",
+        "gouvernance": "Association",
+        "releve": "Assurée — comité très jeune, large bénévolat",
+        "lien_web": "",
+        "freq_bucket": "2x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.220317,
+          46.094041
+        ]
+      },
+      "properties": {
+        "nom": "La Crettaz",
+        "commune": "Val de Bagnes",
+        "statut": "Actif",
+        "farine": "Provient de Bruson",
+        "cereales": "Oui",
+        "moulin": "Moulin de Sarreyer",
+        "produits": "cressin (aux raisins ou cannelle)",
+        "dates_fournees": "4x/an (Immaculée Conception, St-Joseph, Ascension, Fête du Village)",
+        "gouvernance": "Association",
+        "releve": "Incertaine",
+        "lien_web": "",
+        "freq_bucket": "3x/an ou plus"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.146291,
+          46.065441
+        ]
+      },
+      "properties": {
+        "nom": "La Garde",
+        "commune": "Sembrancher",
+        "statut": "Actif",
+        "farine": "Industrielle",
+        "cereales": "Non",
+        "moulin": "Pas de moulin identifié",
+        "produits": "cressin, tresses, boules au sucre, pain aux noix",
+        "dates_fournees": "2x/an (Noël et Pâques)",
+        "gouvernance": "Association / Bourgeoisie",
+        "releve": "Incertaine",
+        "lien_web": "",
+        "freq_bucket": "2x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.158159,
+          46.046147
+        ]
+      },
+      "properties": {
+        "nom": "La Rosière",
+        "commune": "Sembrancher/Orsières",
+        "statut": "Actif",
+        "farine": "Traçabilité difficile",
+        "cereales": "Oui",
+        "moulin": "Traçabilité difficile",
+        "produits": "miches",
+        "dates_fournees": "2x/an (mai et novembre)",
+        "gouvernance": "Consortage",
+        "releve": "À confirmer — jeunes impliqués",
+        "lien_web": "",
+        "freq_bucket": "2x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.142527,
+          46.0495
+        ]
+      },
+      "properties": {
+        "nom": "Soulalex",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "GSM (Corsier)",
+        "cereales": "Traçabilité difficile",
+        "moulin": "Probablement Moulin de Cossonay (VD)",
+        "produits": "miches, différents pains pains de seigle",
+        "dates_fournees": "2x/an (Paques et Toussaint)",
+        "gouvernance": "Consortage",
+        "releve": "Assurée",
+        "lien_web": "",
+        "freq_bucket": "2x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.156339,
+          46.030391
+        ]
+      },
+      "properties": {
+        "nom": "Reppaz",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "Industrielle",
+        "cereales": "Non",
+        "moulin": "Pas de moulin identifié",
+        "produits": "miches, cuchaules",
+        "dates_fournees": "2x/an (fin avril et fin novembre)",
+        "gouvernance": "Association",
+        "releve": "Assurée",
+        "lien_web": "",
+        "freq_bucket": "2x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.136081,
+          46.03461
+        ]
+      },
+      "properties": {
+        "nom": "Chez-les-Reuses",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "Agence agricole d'Orsière (pour quelques familles)",
+        "cereales": "Traçabilité difficile",
+        "moulin": "Traçabilité difficile",
+        "produits": "miches (dépend des familles)",
+        "dates_fournees": "1x/an (première quinzaine de Novembre)",
+        "gouvernance": "Consortage",
+        "releve": "Incertaine",
+        "lien_web": "",
+        "freq_bucket": "1x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.131798,
+          46.018856
+        ]
+      },
+      "properties": {
+        "nom": "Somlaproz",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "Traçabilité difficile",
+        "cereales": "Non",
+        "moulin": "Traçabilité difficile",
+        "produits": "miches, cougnouls",
+        "dates_fournees": "3x/an (avril, mi-septembre et mi-décembre)",
+        "gouvernance": "Consortage",
+        "releve": "Assurée",
+        "lien_web": "",
+        "freq_bucket": "3x/an ou plus"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.16608,
+          46.024013
+        ]
+      },
+      "properties": {
+        "nom": "Commeire",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "Farine vendue par une personne d'Orsières",
+        "cereales": "",
+        "moulin": "Moulin de Sion",
+        "produits": "miches",
+        "dates_fournees": "2x/an (mi-mai et mi-novembre)",
+        "gouvernance": "Consortage",
+        "releve": "Assurée",
+        "lien_web": "https://www.rts.ch/play/tv/couleurs-locales/video/couleurs-locales?urn=urn:rts:video:14554402",
+        "freq_bucket": "2x/an"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.128425,
+          46.022623
+        ]
+      },
+      "properties": {
+        "nom": "Prassurny",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "Chaque famille a sa propre recette",
+        "cereales": "Traçabilité difficile",
+        "moulin": "Traçabilité difficile",
+        "produits": "pains doux, cuchaules, fraidette (galette à l'anis), soupe-frite",
+        "dates_fournees": "15x/an + 2 fournées communautaires (1 pour les gens du village, 1 pour le public, lors de la fête patronale)",
+        "gouvernance": "Consortage",
+        "releve": "Assurée",
+        "lien_web": "",
+        "freq_bucket": "Régulier (mensuel+)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.139174,
+          46.042618
+        ]
+      },
+      "properties": {
+        "nom": "Verlonnaz",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "Marchand de farine du village",
+        "cereales": "Traçabilité difficile",
+        "moulin": "Traçabilité difficile",
+        "produits": "miches",
+        "dates_fournees": "Mi novembre",
+        "gouvernance": "Consortage",
+        "releve": "Assurée",
+        "lien_web": "",
+        "freq_bucket": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.149196,
+          46.052244
+        ]
+      },
+      "properties": {
+        "nom": "La Douay",
+        "commune": "Orsières",
+        "statut": "Actif",
+        "farine": "Farine bio d'Orsières",
+        "cereales": "Traçabilité difficile",
+        "moulin": "Juirant (incertitude)",
+        "produits": "brioche, pains au levain et pizza",
+        "dates_fournees": "Mi octobre",
+        "gouvernance": "Consortage",
+        "releve": "Assurée — comité organise les inscriptions",
+        "lien_web": "",
+        "freq_bucket": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.179421,
+          46.005224
+        ]
+      },
+      "properties": {
+        "nom": "Chandonne",
+        "commune": "Liddes",
+        "statut": "Actif",
+        "farine": "Farine de blé de Chandonne",
+        "cereales": "Oui",
+        "moulin": "Moulin appartenant au président de l'association",
+        "produits": "cressin (appelé aussi gâteau sucré ou miche sucrée), pain au levain, parfois pizza",
+        "dates_fournees": "Fin avril, fin août et fin décembre.",
+        "gouvernance": "Association",
+        "releve": "Incertaine",
+        "lien_web": "",
+        "freq_bucket": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.999009,
+          46.102622
+        ]
+      },
+      "properties": {
+        "nom": "Le Tretien",
+        "commune": "Salvan",
+        "statut": "Actif",
+        "farine": "Farine du Moulin de Salvan",
+        "cereales": "Traçabilité difficile",
+        "moulin": "Moulin de Salvan",
+        "produits": "certains font cuire des gateaux",
+        "dates_fournees": "Deuxième samedi de novembre, lors de la fête patronale",
+        "gouvernance": "Société / Jeunesse",
+        "releve": "Assurée — relève pour l'allumage du four",
+        "lien_web": "",
+        "freq_bucket": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.010956,
+          46.113322
+        ]
+      },
+      "properties": {
+        "nom": "Les Marécottes",
+        "commune": "Salvan",
+        "statut": "Actif",
+        "farine": "Farine du Moulin de Salvan",
+        "cereales": "Traçabilité difficile",
+        "moulin": "Moulin de Salvan",
+        "produits": "pain foncé, pain aux graines, pain de seigle",
+        "dates_fournees": "1x par année, 40 jours avant Paques, durant Carnaval",
+        "gouvernance": "Association",
+        "releve": "Assurée",
+        "lien_web": "",
+        "freq_bucket": "1x/an"
+      }
+    }
+  ]
+}
