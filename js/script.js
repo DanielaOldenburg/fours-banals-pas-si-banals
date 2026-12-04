@@ -965,7 +965,7 @@ function ouvrirPopup(imgSrc, texte, titreOptionnel, friseSrc) {
   const friseImg = document.getElementById('modal-frise');
 
   // 1. Image principale
-  modalImg.src = imgSrc || 'images/fours/aucune_image_.png';
+  modalImg.src = imgSrc || 'images/fours/aucune_image_.jpg';
 
   // 2. Titre : utilise le 3e paramètre s'il existe, sinon récupère le .image-titre de la carte cliquée
   let titre = titreOptionnel;
